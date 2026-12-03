@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Generated images and runtime files
+ai_gallery/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# Temporary files
+*.log
+.DS_Store
