@@ -1,169 +1,157 @@
-# Z-Image Turbo AI Studio
+Z-Image Turbo AI Studio
+A browser-based text-to-image interface that runs inside Google
+Colab using a Colab GPU runtime.
 
-A browser-based AI image generation studio powered by **Z-Image Turbo 8-bit**, running entirely inside Google Colab.
+The project uses the exact model:
 
-This project provides a simple web interface for generating AI images, managing generated images, monitoring system resources and managing GPU memory — all from a single Jupyter notebook.
+EnzinoGenie/z-image-turbo-8bit
 
-## ✨ Features
+It provides a simple web interface for generating images, browsing and
+downloading saved results, monitoring runtime resources, and adjusting
+generation settings.
+Features
+- Text to Image --- generate images from text prompts.
+- Gallery --- view, download, and delete generated images.
+- System Monitor --- inspect runtime and GPU resource information.
+- Memory Manager --- access the available memory-cleanup controls.
+- Settings --- adjust supported image sizes, inference steps, and
+  guidance.
+- Generation protection --- a lock helps prevent overlapping
+  generation requests.
+- GPU-conscious inference --- includes GPU memory checks and
+  memory-saving options such as VAE tiling and slicing where
+  supported.
+- Colab interface --- serves the Flask website from the notebook
+  and displays it in the notebook output.
+Requirements
+- A Google account with access to Google Colab.
+- A Colab runtime with a compatible GPU. The notebook is configured
+  for an NVIDIA T4.
+- Internet access from the Colab runtime to install dependencies and
+  download the model.
+- A modern web browser.
+Important: This project runs on the GPU assigned to your Colab
+session. It does not make image generation independent of GPU hardware.
+GPU availability, memory limits, session duration, and usage
+restrictions are controlled by Google Colab.
+Getting Started
+1. Download or open the project notebook:
+   Z-Image-Turbo-AI-Studio-CLEAN.ipynb.
+2. Upload it to Google Colab, or open it from your Google Drive.
+3. In Colab, select Runtime → Change runtime type.
+4. Choose a GPU runtime. Select T4 GPU if it is available.
+5. For a clean start, select Runtime → Disconnect and delete
+   runtime (if needed), reconnect with the GPU runtime, and then run
+   the notebook cells from top to bottom.
+6. Allow the dependency-installation and model-loading cells to finish.
+7. Run the cell that starts the Flask server and displays the website.
+8. Use the embedded website in the notebook output.
+The first startup can take time because dependencies and model files may
+need to be downloaded.
+Using the Website
+Text to Image
+1. Open the Text to Image tab.
+2. Enter a descriptive prompt.
+3. Choose the available generation settings.
+4. Start generation and wait for the result.
+5. Find saved outputs in the Gallery.
+The notebook's initial settings are:
 
-- **Text-to-Image Generation** — Generate images from natural-language prompts.
-- **Image Gallery** — View, manage and delete generated images.
-- **System Monitor** — Monitor CPU, RAM, GPU VRAM and disk usage.
-- **Memory Manager** — Safely clean unused Python objects and CUDA cache without unloading the model.
-- **Generation Safety** — Check available GPU memory before generation and prevent simultaneous generation requests.
-- **Custom Settings** — Adjust image dimensions, inference steps and guidance scale.
-- **Embedded Web Interface** — Use the application directly inside Google Colab.
+  Setting                           Default
+  Width                                 560
+Height                                560
+Steps                                  12
+Guidance                              0.0
+Minimum free GPU memory check        2 GB
 
-## 🧠 AI Model
+The interface supports the configured width and height choices of 512,
+560, 640, and 768 pixels, and step choices of 9, 12, 15, 20, and 25.
+Guidance can be adjusted from 0 to 10.
 
-This project uses the following model:
+Actual generation time and the settings that can run successfully depend
+on the available GPU memory and the runtime environment.
+Gallery
+Generated images are stored in:
 
-**EnzinoGenie/z-image-turbo-8bit**
+/content/ai_gallery
 
-The model is loaded through Hugging Face Diffusers and runs on a CUDA-enabled GPU.
-
-The model weights are downloaded when the notebook is executed. They are not included in this repository.
-
-## 🖥️ Technology Stack
-
-- Python
-- Google Colab
-- PyTorch
-- Hugging Face Diffusers
-- Transformers
-- Bitsandbytes
-- Flask
-- HTML
-- CSS
-- JavaScript
-- Pillow
-- psutil
-
-## 🚀 Getting Started
-
-### Step 1: Open the notebook in Google Colab
-
-Download or open `Z-Image-Turbo-AI-Studio-GitHub.ipynb`.
-
-Upload it to Google Colab or open it from your GitHub repository.
-
-### Step 2: Enable GPU
-
-In Google Colab:
-
-1. Open **Runtime**.
-2. Select **Change runtime type**.
-3. Choose **T4 GPU** or another supported CUDA GPU.
-4. Save the changes.
-
-A compatible CUDA-enabled GPU is required.
-
-### Step 3: Run the notebook
-
-Execute all notebook cells in order, from top to bottom.
-
-The notebook will:
-
-1. Check the runtime environment.
-2. Install the required Python packages.
-3. Download and load the AI model.
-4. Apply FP16 stability and memory optimizations.
-5. Initialize image generation and gallery functions.
-6. Initialize the Flask backend and API routes.
-7. Start the web server.
-8. Display the application inside Google Colab.
-
-The first execution may take several minutes because the model needs to be downloaded.
-
-### Step 4: Use the application
-
-Once the final cell runs successfully, the website will appear inside the notebook.
-
-## 🎨 Application Sections
-
-### Text to Image
-Enter a text prompt and generate an image using the Z-Image Turbo model.
-
-### Gallery
-Browse generated images and delete images you no longer need.
-
-### System Monitor
-View CPU usage, RAM usage, GPU information, VRAM usage and disk space.
-
-### Memory Manager
-Run safe memory cleanup to release unused Python objects and cached GPU memory while keeping the model loaded.
-
-### Settings
-Configure supported image dimensions, inference steps and guidance scale.
-
-## ⚙️ Default Configuration
-
-| Setting | Default |
-|---|---|
-| Model | EnzinoGenie/z-image-turbo-8bit |
-| Image width | 560 |
-| Image height | 560 |
-| Inference steps | 12 |
-| Guidance scale | 0.0 |
-| Minimum free GPU memory | 2 GB |
-| Backend | Flask |
-| Server port | 7860 |
-
-Available width and height values are 512, 560, 640 and 768 pixels.
-
-Available inference step values are 9, 12, 15, 20 and 25.
-
-## 📁 Gallery Storage
-
-Generated images are saved inside:
-
-`/content/ai_gallery`
-
-**Important:** Google Colab storage is temporary. Images may be lost when the runtime is deleted, reset or disconnected. Download important images before ending your session.
-
-## ⚠️ Important Notes and Limitations
-
-- This project runs inside an individual Google Colab runtime.
-- A compatible GPU is required for image generation.
-- Generation speed and available image sizes depend on GPU resources.
-- The first run downloads the model.
-- The web application remains available only while the Colab runtime and Flask server are running.
-- GitHub hosts the notebook, not the live application.
-- Each user must run their own copy of the notebook.
-- The application does not implement user accounts or authentication.
-- Do not expose your active Colab runtime URL as a public production service.
-- Colab usage limits and GPU availability are controlled by Google.
-
-## 🔒 Privacy and Security
-
-The notebook does not require you to publish API keys or personal credentials.
-
-Do not commit:
-- Hugging Face access tokens
-- API keys
-- Passwords
-- Personal credentials
-- Private generated images
-- Model weight files unless their distribution is permitted
-
-## 📜 Model and License Information
-
-This project uses the model hosted at:
-
-https://huggingface.co/EnzinoGenie/z-image-turbo-8bit
-
-Please review the model's license and usage conditions before using it, redistributing it or deploying applications based on it.
-
-The license for this notebook's code is separate from the model's license. Any license added to this repository applies only to material you have the right to license.
-
-## 👨‍💻 Project
-
-**Z-Image Turbo AI Studio**
-
-Built as a Google Colab-based AI image generation project with an integrated browser interface.
-
-If you find this project useful, consider giving the repository a ⭐.
-
----
-
-*This is an experimental Colab-based application, not a permanently hosted production service.*
+Use the Gallery to view saved images and access the available download
+and delete actions. Files are stored in the active Colab runtime and may
+be lost when that runtime is deleted or reset. Download images you want
+to keep.
+System Monitor and Memory Manager
+Use the System Monitor to inspect available runtime information.
+Memory-management actions can help release resources, but they cannot
+increase the physical GPU memory provided by Colab.
+Settings
+Use the Settings tab to change the generation options exposed by the
+interface. Only the values offered by the interface are supported.
+Technical Overview
+- Model: EnzinoGenie/z-image-turbo-8bit
+- Runtime: Google Colab
+- GPU target: NVIDIA T4
+- Inference framework: PyTorch and Diffusers
+- Web server: Flask
+- Default web port: 7860
+- Gallery directory: /content/ai_gallery
+The notebook installs the required Python packages, checks for CUDA
+availability, loads the image-generation pipeline, configures
+memory-related options, and starts the Flask application.
+Troubleshooting
+No GPU or CUDA is available
+- Confirm that the Colab runtime is set to a GPU.
+- Check Runtime → Change runtime type.
+- Reconnect to the runtime and run the notebook from the beginning.
+Not enough GPU memory
+- Close other GPU workloads in the same runtime.
+- Use a smaller supported image size or fewer inference steps.
+- Restart the runtime if memory is fragmented or a previous operation
+  failed.
+- Remember that memory-saving options do not remove the GPU's hardware
+  limits.
+The website does not open
+- Confirm that the server-start cell completed without an error.
+- Confirm that the notebook displays the embedded website output.
+- If the port is already in use or the server appears stale, restart
+  the Colab runtime and run all cells from top to bottom.
+An image does not appear in the Gallery or cannot be downloaded
+- Confirm that generation completed successfully.
+- Check that the image is present in /content/ai_gallery.
+- Refresh the Gallery after generation.
+- If the server has been restarted or notebook cells were run out of
+  order, restart the runtime and run all cells from the beginning.
+Model download or loading fails
+- Check the Colab runtime's internet connection.
+- Review the full error output from the model-loading cell.
+- Retry in a fresh runtime if the previous initialization was
+  interrupted.
+Important Notes
+- This project is designed to run in Google Colab, not as a standalone
+  hosted website.
+- The Flask server is intended for use through the Colab notebook's
+  embedded output.
+- Colab sessions can disconnect, time out, or be reclaimed.
+- Files saved only in the Colab runtime are temporary. Save important
+  images elsewhere.
+- The notebook has been checked for code syntax, but successful model
+  loading, image generation, and browser downloads must be verified in
+  the actual Colab runtime.
+- Model availability, licensing, and usage terms are governed by the
+  model publisher. Review the model page before using it.
+Model
+EnzinoGenie/z-image-turbo-8bit on Hugging
+Face
+License
+No project-specific license is declared in this README. Add a LICENSE
+file before distributing the project if you want to specify permissions
+and conditions for reuse. The model may have separate terms; check its
+model page.
+Contributions and Bug Reports
+When reporting an issue, include:
+- The Colab runtime type and GPU shown in the notebook.
+- The cell that failed.
+- The complete error traceback.
+- The generation settings used, if the issue occurred during
+  generation.
+Do not include passwords, access tokens, or other private credentials in
+bug reports.
